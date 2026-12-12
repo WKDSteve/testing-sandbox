@@ -1,0 +1,23 @@
+# The verdict a live sheet of testing.nvim asks for: the file `verdict` of the pushed commit says it.
+# Only on the branches of a sheet (main is never pushed by one); hosted, public repository: no runner minutes.
+
+name: verdict
+
+on:
+  push:
+    branches: ["sheet-*"]
+
+permissions:
+  contents: read
+
+jobs:
+  verdict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: The verdict of the commit
+        run: |
+          v="$(tr -d '[:space:]' < verdict)"
+          echo "verdict: $v"
+          test "$v" = green
