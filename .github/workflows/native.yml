@@ -1,0 +1,23 @@
+# The native workflow of the sandbox, for the land sheet of testing.nvim (testing ci land, ci.workflow.land.also):
+# the file `native-verdict` of the pushed commit says green or red. On main and on the check branches "ci/**".
+
+name: native
+
+on:
+  push:
+    branches: [main, "ci/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: The verdict of the commit
+        run: |
+          v="$(tr -d '[:space:]' < native-verdict)"
+          echo "verdict: $v"
+          test "$v" = green
